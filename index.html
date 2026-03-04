@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="TaskFlow Pro - Award-winning task management application">
+    <meta name="theme-color" content="#0f172a">
+    <title>Taskify | Next-Gen Task Management</title>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Pro -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="mesh-gradient"></div>
+    </div>
+    <div class="noise-overlay"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="brand-info">
+                    <h1>Taskify</h1>
+                    <p>Master your productivity</p>
+                </div>
+            </div>
+            
+            <button class="theme-switch" id="themeToggle" aria-label="Toggle theme">
+                <div class="theme-switch-slider"></div>
+                <span class="theme-icon moon"><i class="fa-solid fa-moon"></i></span>
+                <span class="theme-icon sun"><i class="fa-solid fa-sun"></i></span>
+            </button>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        class="input-field" 
+                        id="taskInput" 
+                        placeholder="What needs to be accomplished?" 
+                        autocomplete="off"
+                        aria-label="New task"
+                    >
+                    <div class="priority-select-wrapper">
+                        <select class="priority-select" id="prioritySelect" aria-label="Priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <button class="add-btn" id="addBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Filter Tabs -->
+            <nav class="filter-tabs" role="tablist">
+                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>All Tasks</span>
+                </button>
+                <button class="filter-tab" data-filter="active" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-spinner"></i>
+                    <span>Active</span>
+                </button>
+                <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Completed</span>
+                </button>
+            </nav>
+
+            <!-- Stats Dashboard -->
+            <section class="stats-dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-value" id="statActive">0</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="stat-value" id="statCompleted">0</div>
+                    <div class="stat-label">Done</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="stat-value" id="statRate">0%</div>
+                    <div class="stat-label">Rate</div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-title">
+                        <i class="fa-solid fa-bars-progress"></i>
+                        Completion Progress
+                    </span>
+                    <span class="progress-percentage" id="progressText">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+            </section>
+
+            <!-- Task List -->
+            <ul class="task-list" id="taskList" role="list" aria-label="Tasks">
+                <!-- Tasks rendered here -->
+            </ul>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <span><i class="fa-solid fa-code"></i> Built with Ghonim</span>
+            <span>•</span>
+            <span class="footer-link" onclick="clearAllTasks()">
+                <i class="fa-solid fa-trash-can"></i> Clear All Data
+            </span>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js">
+      
+    </script>
+</body>
+</html>
